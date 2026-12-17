@@ -1,0 +1,326 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MI AI — Settings</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c1cf01ca8cb74cbb===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#171717',
+        'on-background': '#F5F5F5',
+        'sidebar': '#101010',
+        'on-sidebar': '#F5F5F5',
+        'surface': '#171717',
+        'on-surface': '#F5F5F5',
+        'surface-elevated': '#252525',
+        'on-surface-elevated': '#F5F5F5',
+        'surface-hover': '#2E2E2E',
+        'on-surface-hover': '#F5F5F5',
+        'surface-muted': '#1E1E1E',
+        'on-surface-muted': '#A1A1AA',
+        'primary': '#10A37F',
+        'on-primary': '#0A1410',
+        'primary-container': '#0F2922',
+        'on-primary-container': '#61DBB4',
+        'secondary': '#252525',
+        'on-secondary': '#F5F5F5',
+        'text-primary': '#F5F5F5',
+        'text-secondary': '#A1A1AA',
+        'border': '#303030',
+        'border-subtle': '#262626',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#3B1212',
+        'on-error-container': '#FCA5A5',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'success': '#10A37F',
+        'on-success': '#0A1410',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'base': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'code': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'code-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-text-primary font-body antialiased">
+  <div class="min-h-screen flex bg-background text-text-primary">
+    <!-- Left Sidebar -->
+    <aside class="w-[260px] shrink-0 min-h-screen bg-sidebar border-r border-border flex flex-col justify-between p-md">
+      <div class="flex flex-col gap-base">
+        <div class="flex items-center justify-between px-sm py-xs">
+          <div class="flex items-center gap-sm">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <rect width="28" height="28" rx="8" fill="#10A37F"></rect>
+              <path d="M8.5 19.5V8.5L14 14L19.5 8.5V19.5" stroke="#0A1410" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-text-primary tracking-tight">MI AI</span>
+          </div>
+          <button type="button" aria-label="Collapse sidebar" class="inline-flex items-center justify-center w-8 h-8 rounded text-text-secondary hover:text-text-primary hover:bg-surface-elevated">
+            <i data-lucide="panel-left-close" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <nav class="flex flex-col gap-xs" aria-label="Primary navigation">
+          <button type="button" class="w-full flex items-center justify-between px-md py-sm rounded bg-surface-elevated text-text-primary border border-border hover:bg-surface-hover">
+            <span class="flex items-center gap-sm">
+              <i data-lucide="square-pen" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg" class="text-label-lg">New Chat</span>
+            </span>
+            <span data-design-text-token="label-md" class="font-code text-label-md text-text-secondary">⌘K</span>
+          </button>
+          <button type="button" class="w-full flex items-center gap-sm px-md py-sm rounded text-text-secondary hover:text-text-primary hover:bg-surface-elevated">
+            <i data-lucide="search" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="text-label-lg">Search chats</span>
+          </button>
+          <button type="button" class="w-full flex items-center gap-sm px-md py-sm rounded text-text-secondary hover:text-text-primary hover:bg-surface-elevated">
+            <i data-lucide="compass" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="text-label-lg">Explore features</span>
+          </button>
+        </nav>
+
+        <div class="flex flex-col gap-base mt-sm">
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="px-md text-label-md text-text-secondary">Today</span>
+            <div class="flex items-center justify-between px-md py-sm rounded hover:bg-surface-elevated text-text-primary cursor-pointer">
+              <span data-design-text-token="body-md" class="text-body-md">API rate limiter in Go</span>
+            </div>
+            <div class="flex items-center justify-between px-md py-sm rounded hover:bg-surface-elevated text-text-primary cursor-pointer">
+              <span data-design-text-token="body-md" class="text-body-md">Q4 product roadmap review</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-xs pt-md border-t border-border-subtle">
+        <button type="button" class="w-full flex items-center gap-sm px-md py-sm rounded bg-surface-elevated text-text-primary border border-border">
+          <i data-lucide="settings" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg" class="text-label-lg font-medium">Settings</span>
+        </button>
+        <button type="button" class="w-full flex items-center gap-sm px-md py-sm rounded text-text-secondary hover:text-text-primary hover:bg-surface-elevated">
+          <i data-lucide="help-circle" class="w-4 h-4" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg" class="text-label-lg">Help</span>
+        </button>
+        <div class="flex items-center gap-md px-sm py-sm mt-xs rounded hover:bg-surface-elevated cursor-pointer">
+          <div class="w-8 h-8 rounded-full bg-primary-container border border-primary/40 flex items-center justify-center text-on-primary-container shrink-0">
+            <span data-design-text-token="label-md" class="text-label-md font-semibold">AR</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-lg" class="text-label-lg text-text-primary">Alex Rivera</span>
+            <span data-design-text-token="label-md" class="text-label-md text-text-secondary">Pro Plan</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Settings Workspace -->
+    <main class="flex-1 min-h-screen flex flex-col bg-background">
+      <header class="h-14 px-lg flex items-center justify-between border-b border-border-subtle">
+        <div class="flex items-center gap-sm">
+          <i data-lucide="settings" class="w-5 h-5 text-primary" aria-hidden="true"></i>
+          <h1 data-design-text-token="title-md" class="font-headline text-title-md text-text-primary">Settings</h1>
+        </div>
+        <button type="button" class="inline-flex items-center gap-sm px-md py-xs rounded bg-surface-elevated border border-border text-text-primary hover:bg-surface-hover">
+          <i data-lucide="arrow-left" class="w-4 h-4 text-text-secondary" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg" class="text-label-lg">Back to chat</span>
+        </button>
+      </header>
+
+      <section class="flex-1 px-lg py-xl">
+        <div class="w-full max-w-3xl mx-auto flex flex-col gap-xl">
+          <!-- Account Settings Identity Block -->
+          <div class="p-lg rounded-md bg-surface-elevated border border-border flex items-center justify-between gap-base">
+            <div class="flex items-center gap-base">
+              <button type="button" data-component-id="avatar-editable" data-component-type="avatar" data-component-variant="editable" aria-label="Edit avatar" class="relative w-14 h-14 rounded-full bg-primary-container border border-primary/40 flex items-center justify-center text-on-primary-container">
+                <span data-design-text-token="title-md" class="font-title text-title-md">AR</span>
+                <span aria-hidden="true" class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-sidebar border border-border flex items-center justify-center text-text-primary">
+                  <i data-lucide="pencil" class="w-3 h-3"></i>
+                </span>
+              </button>
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center gap-sm">
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary">Alex Rivera</h2>
+                  <span data-design-text-token="label-md" class="px-sm py-0.5 rounded bg-primary-container text-on-primary-container text-label-md">Pro Plan</span>
+                </div>
+                <span data-design-text-token="body-md" class="text-body-md text-text-secondary">alex.rivera@miai.app</span>
+              </div>
+            </div>
+            <button type="button" class="px-base py-sm rounded bg-sidebar border border-border text-label-lg text-text-primary hover:bg-surface-hover">
+              Manage subscription
+            </button>
+          </div>
+
+          <!-- General & Appearance Grid -->
+          <div class="grid grid-cols-1 gap-lg">
+            <!-- Appearance -->
+            <div class="p-lg rounded-md bg-surface-elevated border border-border flex flex-col gap-base">
+              <div class="flex flex-col gap-xs">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-text-primary">Appearance</h3>
+                <p data-design-text-token="body-md" class="text-body-md text-text-secondary">Choose how MI AI looks on your device.</p>
+              </div>
+              <div class="grid grid-cols-2 gap-base">
+                <button type="button" class="p-base rounded-md bg-sidebar border-2 border-primary flex items-center justify-between text-left">
+                  <div class="flex items-center gap-md">
+                    <i data-lucide="moon" class="w-5 h-5 text-primary" aria-hidden="true"></i>
+                    <div class="flex flex-col">
+                      <span data-design-text-token="label-lg" class="text-label-lg text-text-primary font-medium">Dark theme</span>
+                      <span data-design-text-token="label-md" class="text-label-md text-text-secondary">Charcoal &amp; emerald</span>
+                    </div>
+                  </div>
+                  <i data-lucide="check-circle-2" class="w-5 h-5 text-primary" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="p-base rounded-md bg-sidebar border border-border hover:border-text-secondary flex items-center justify-between text-left">
+                  <div class="flex items-center gap-md">
+                    <i data-lucide="sun" class="w-5 h-5 text-text-secondary" aria-hidden="true"></i>
+                    <div class="flex flex-col">
+                      <span data-design-text-token="label-lg" class="text-label-lg text-text-primary font-medium">Light theme</span>
+                      <span data-design-text-token="label-md" class="text-label-md text-text-secondary">High-key daylight</span>
+                    </div>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <!-- General & Language Preferences -->
+            <div class="p-lg rounded-md bg-surface-elevated border border-border flex flex-col gap-base">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-text-primary">General &amp; Language</h3>
+              <div class="grid grid-cols-2 gap-base">
+                <label class="flex flex-col gap-xs">
+                  <span data-design-text-token="label-md" class="text-label-md text-text-secondary">Default model</span>
+                  <select class="px-md py-sm rounded bg-sidebar border border-border text-body-md text-text-primary focus:border-primary focus:ring-1 focus:ring-primary">
+                    <option>MI-4o (Balanced &amp; Fast)</option>
+                    <option>MI-4 Reasoning</option>
+                    <option>MI-4 Mini</option>
+                  </select>
+                </label>
+                <label class="flex flex-col gap-xs">
+                  <span data-design-text-token="label-md" class="text-label-md text-text-secondary">Interface language</span>
+                  <select class="px-md py-sm rounded bg-sidebar border border-border text-body-md text-text-primary focus:border-primary focus:ring-1 focus:ring-primary">
+                    <option>English (US)</option>
+                    <option>Spanish</option>
+                    <option>French</option>
+                    <option>Japanese</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <!-- Voice Preferences -->
+            <div class="p-lg rounded-md bg-surface-elevated border border-border flex flex-col gap-base">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-text-primary">Voice Preferences</h3>
+              <div class="flex items-center justify-between gap-base">
+                <div class="flex flex-col gap-xs">
+                  <span data-design-text-token="label-lg" class="text-label-lg text-text-primary">Assistant voice</span>
+                  <span data-design-text-token="body-md" class="text-body-md text-text-secondary">Used for read-aloud and live voice mode.</span>
+                </div>
+                <select class="w-56 px-md py-sm rounded bg-sidebar border border-border text-body-md text-text-primary focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option>Nova — Warm &amp; Clear</option>
+                  <option>Orion — Crisp &amp; Direct</option>
+                  <option>Lyra — Calm &amp; Measured</option>
+                </select>
+              </div>
+              <div class="h-px bg-border"></div>
+              <div class="flex items-center justify-between gap-base">
+                <div class="flex flex-col gap-xs">
+                  <span data-design-text-token="label-lg" class="text-label-lg text-text-primary">Auto-read AI responses</span>
+                  <span data-design-text-token="body-md" class="text-body-md text-text-secondary">Automatically play voice output after voice prompts.</span>
+                </div>
+                <button type="button" role="switch" aria-checked="true" aria-label="Auto-read AI responses" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border border-primary bg-primary p-0.5">
+                  <span class="pointer-events-none inline-block h-4 w-4 translate-x-5 rounded-full bg-on-primary"></span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Privacy Settings -->
+            <div class="p-lg rounded-md bg-surface-elevated border border-border flex flex-col gap-base">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-text-primary">Privacy &amp; Data</h3>
+              <div class="flex items-center justify-between gap-base">
+                <div class="flex flex-col gap-xs">
+                  <span data-design-text-token="label-lg" class="text-label-lg text-text-primary">Improve the model for everyone</span>
+                  <span data-design-text-token="body-md" class="text-body-md text-text-secondary">Allow anonymized conversations to help train future MI AI models.</span>
+                </div>
+                <button type="button" role="switch" aria-checked="false" aria-label="Improve the model for everyone" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border border-border bg-sidebar p-0.5">
+                  <span class="pointer-events-none inline-block h-4 w-4 translate-x-0 rounded-full bg-text-secondary"></span>
+                </button>
+              </div>
+              <div class="h-px bg-border"></div>
+              <div class="flex items-center justify-between gap-base pt-xs">
+                <button type="button" class="px-base py-sm rounded bg-sidebar border border-border text-label-lg text-text-primary hover:bg-surface-hover">
+                  Export account data
+                </button>
+                <button type="button" class="px-base py-sm rounded bg-error text-on-error text-label-lg hover:opacity-90">
+                  Delete account
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

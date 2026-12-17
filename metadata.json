@@ -1,0 +1,6 @@
+{
+  "name": "MI AI",
+  "description": "Multimodal AI assistant for writing, code generation, document analysis, image inspection, and voice interaction.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

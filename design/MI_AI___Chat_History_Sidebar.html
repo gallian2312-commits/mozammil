@@ -1,0 +1,336 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MI AI — Chat History Sidebar</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c1cf01ca8cb74cbb===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#171717',
+        'on-background': '#F5F5F5',
+        'sidebar': '#101010',
+        'on-sidebar': '#F5F5F5',
+        'surface': '#171717',
+        'on-surface': '#F5F5F5',
+        'surface-elevated': '#252525',
+        'on-surface-elevated': '#F5F5F5',
+        'surface-hover': '#2E2E2E',
+        'on-surface-hover': '#F5F5F5',
+        'surface-muted': '#1E1E1E',
+        'on-surface-muted': '#A1A1AA',
+        'primary': '#10A37F',
+        'on-primary': '#0A1410',
+        'primary-container': '#0F2922',
+        'on-primary-container': '#61DBB4',
+        'secondary': '#252525',
+        'on-secondary': '#F5F5F5',
+        'text-primary': '#F5F5F5',
+        'text-secondary': '#A1A1AA',
+        'border': '#303030',
+        'border-subtle': '#262626',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#3B1212',
+        'on-error-container': '#FCA5A5',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'success': '#10A37F',
+        'on-success': '#0A1410',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'base': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'code': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'code-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-text-primary font-body antialiased">
+  <div class="min-h-screen flex bg-background text-text-primary">
+    <!-- Expanded Chat History Sidebar -->
+    <aside class="w-[260px] shrink-0 min-h-screen bg-sidebar border-r border-border flex flex-col justify-between p-md">
+      <div class="flex flex-col gap-base">
+        <div class="flex items-center justify-between px-sm py-xs">
+          <div class="flex items-center gap-sm">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <rect width="28" height="28" rx="8" fill="#10A37F"></rect>
+              <path d="M8.5 19.5V8.5L14 14L19.5 8.5V19.5" stroke="#0A1410" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-text-primary tracking-tight">MI AI</span>
+          </div>
+          <button type="button" aria-label="Collapse sidebar" class="inline-flex items-center justify-center w-8 h-8 rounded text-text-secondary hover:text-text-primary hover:bg-surface-elevated transition-colors duration-state-change">
+            <i data-lucide="panel-left-close" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Primary Navigation with Active Search -->
+        <nav class="flex flex-col gap-sm" aria-label="Primary navigation">
+          <button type="button" class="w-full flex items-center justify-between px-md py-sm rounded bg-surface-elevated text-text-primary border border-border hover:bg-surface-hover transition-colors duration-state-change">
+            <span class="flex items-center gap-sm">
+              <i data-lucide="square-pen" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg" class="text-label-lg">New Chat</span>
+            </span>
+            <span data-design-text-token="label-md" class="font-code text-label-md text-text-secondary">⌘K</span>
+          </button>
+
+          <!-- Active Search Chats Input -->
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="absolute left-md text-primary pointer-events-none">
+              <i data-lucide="search" class="w-4 h-4"></i>
+            </span>
+            <input type="search" value="API" aria-label="Search chats" placeholder="Search chats..." class="w-full pl-9 pr-md py-sm rounded bg-surface-elevated border border-primary text-body-md text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-1 focus:ring-primary">
+          </div>
+
+          <button type="button" class="w-full flex items-center gap-sm px-md py-sm rounded text-text-secondary hover:text-text-primary hover:bg-surface-elevated transition-colors duration-state-change">
+            <i data-lucide="compass" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="text-label-lg">Explore features</span>
+          </button>
+        </nav>
+
+        <!-- Chat History with Open Three-Dot Context Menu -->
+        <div class="flex flex-col gap-base mt-xs">
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="px-md text-label-md text-text-secondary">Today</span>
+
+            <div class="relative flex items-center justify-between px-md py-sm rounded bg-surface-elevated border border-border text-text-primary">
+              <span data-design-text-token="body-md" class="text-body-md font-medium">API rate limiter in Go</span>
+              <button type="button" aria-label="Conversation options" aria-expanded="true" class="text-text-primary p-xs rounded bg-surface-hover">
+                <i data-lucide="more-horizontal" class="w-4 h-4"></i>
+              </button>
+
+              <!-- Open Three-Dot Context Menu -->
+              <div role="menu" class="absolute right-0 top-10 z-20 w-40 rounded-md bg-surface-elevated border border-border shadow-xl p-xs flex flex-col gap-xs">
+                <button type="button" role="menuitem" class="w-full flex items-center gap-sm px-sm py-sm rounded text-body-md text-text-primary hover:bg-surface-hover text-left">
+                  <i data-lucide="pencil" class="w-4 h-4 text-text-secondary" aria-hidden="true"></i>
+                  <span>Rename</span>
+                </button>
+                <button type="button" role="menuitem" class="w-full flex items-center gap-sm px-sm py-sm rounded text-body-md text-text-primary hover:bg-surface-hover text-left">
+                  <i data-lucide="share" class="w-4 h-4 text-text-secondary" aria-hidden="true"></i>
+                  <span>Share</span>
+                </button>
+                <div class="h-px bg-border my-xs"></div>
+                <button type="button" role="menuitem" class="w-full flex items-center gap-sm px-sm py-sm rounded text-body-md bg-error-container text-on-error-container hover:opacity-90 text-left">
+                  <i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i>
+                  <span>Delete</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between px-md py-sm rounded hover:bg-surface-elevated text-text-primary cursor-pointer">
+              <span data-design-text-token="body-md" class="text-body-md">Q4 product roadmap review</span>
+              <button type="button" aria-label="Conversation options" class="text-text-secondary hover:text-text-primary">
+                <i data-lucide="more-horizontal" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-xs pt-lg">
+            <span data-design-text-token="label-md" class="px-md text-label-md text-text-secondary">Yesterday</span>
+            <div class="flex items-center justify-between px-md py-sm rounded hover:bg-surface-elevated text-text-primary cursor-pointer">
+              <span data-design-text-token="body-md" class="text-body-md">REST API pagination spec</span>
+              <button type="button" aria-label="Conversation options" class="text-text-secondary hover:text-text-primary">
+                <i data-lucide="more-horizontal" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="px-md text-label-md text-text-secondary">Previous 7 days</span>
+            <div class="flex items-center justify-between px-md py-sm rounded hover:bg-surface-elevated text-text-primary cursor-pointer">
+              <span data-design-text-token="body-md" class="text-body-md">GraphQL vs REST gateway</span>
+              <button type="button" aria-label="Conversation options" class="text-text-secondary hover:text-text-primary">
+                <i data-lucide="more-horizontal" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="px-md text-label-md text-text-secondary">Previous 30 days</span>
+            <div class="flex items-center justify-between px-md py-sm rounded hover:bg-surface-elevated text-text-primary cursor-pointer">
+              <span data-design-text-token="body-md" class="text-body-md">OpenAPI 3.1 schema draft</span>
+              <button type="button" aria-label="Conversation options" class="text-text-secondary hover:text-text-primary">
+                <i data-lucide="more-horizontal" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-xs pt-md border-t border-border-subtle">
+        <button type="button" class="w-full flex items-center gap-sm px-md py-sm rounded text-text-secondary hover:text-text-primary hover:bg-surface-elevated">
+          <i data-lucide="settings" class="w-4 h-4" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg" class="text-label-lg">Settings</span>
+        </button>
+        <button type="button" class="w-full flex items-center gap-sm px-md py-sm rounded text-text-secondary hover:text-text-primary hover:bg-surface-elevated">
+          <i data-lucide="help-circle" class="w-4 h-4" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg" class="text-label-lg">Help</span>
+        </button>
+        <div class="flex items-center gap-md px-sm py-sm mt-xs rounded hover:bg-surface-elevated cursor-pointer">
+          <div data-component-id="avatar-initials" data-component-type="avatar" data-component-variant="initials" role="img" aria-label="Alex Rivera" class="w-8 h-8 rounded-full bg-primary-container border border-primary/40 flex items-center justify-center text-on-primary-container shrink-0">
+            <span data-design-text-token="label-md" class="text-label-md font-semibold">AR</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-lg" class="text-label-lg text-text-primary">Alex Rivera</span>
+            <span data-design-text-token="label-md" class="text-label-md text-text-secondary">Pro Plan</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Chat Area -->
+    <main class="flex-1 min-h-screen flex flex-col justify-between bg-background">
+      <header class="h-14 px-lg flex items-center justify-between border-b border-border-subtle">
+        <button type="button" class="inline-flex items-center gap-sm px-md py-xs rounded hover:bg-surface-elevated text-text-primary">
+          <span data-design-text-token="title-md" class="font-title text-title-md">MI-4o</span>
+          <i data-lucide="chevron-down" class="w-4 h-4 text-text-secondary" aria-hidden="true"></i>
+        </button>
+        <div class="flex items-center gap-sm">
+          <button type="button" class="inline-flex items-center gap-sm px-md py-xs rounded bg-surface-elevated border border-border text-text-primary hover:bg-surface-hover">
+            <i data-lucide="share" class="w-4 h-4 text-text-secondary" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="text-label-lg">Share</span>
+          </button>
+          <button type="button" aria-label="More options" class="inline-flex items-center justify-center w-8 h-8 rounded text-text-secondary hover:text-text-primary hover:bg-surface-elevated">
+            <i data-lucide="more-horizontal" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Selected Chat Preview -->
+      <section class="flex-1 px-lg py-lg">
+        <div class="w-full max-w-3xl mx-auto flex flex-col gap-lg">
+          <div class="flex items-center justify-between pb-base border-b border-border-subtle">
+            <div class="flex flex-col gap-xs">
+              <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-text-primary">API rate limiter in Go</h1>
+              <span data-design-text-token="label-md" class="text-label-md text-text-secondary tabular-nums">4 messages · Updated Today at 10:43 AM</span>
+            </div>
+            <span data-design-text-token="label-md" class="px-sm py-xs rounded bg-primary-container text-on-primary-container text-label-md">Filtered by &#34;API&#34;</span>
+          </div>
+
+          <div class="flex flex-col items-end gap-xs">
+            <div class="flex items-center gap-sm">
+              <span data-design-text-token="label-md" class="text-label-md text-text-secondary tabular-nums">10:42 AM</span>
+              <span data-design-text-token="label-lg" class="text-label-lg text-text-primary">Alex Rivera</span>
+              <div class="w-7 h-7 rounded-full bg-primary-container border border-primary/40 flex items-center justify-center text-on-primary-container shrink-0">
+                <span data-design-text-token="label-md" class="text-label-md">AR</span>
+              </div>
+            </div>
+            <div class="px-base py-md rounded-xl rounded-tr-sm bg-surface-elevated border border-border text-text-primary max-w-xl">
+              <p data-design-text-token="body-lg" class="text-body-lg">
+                Compare Token Bucket vs. Sliding Window rate limiting for our Go API gateway.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-sm">
+            <div class="flex items-center gap-sm">
+              <div class="w-7 h-7 rounded-md bg-primary flex items-center justify-center shrink-0">
+                <svg width="16" height="16" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                  <path d="M8.5 19.5V8.5L14 14L19.5 8.5V19.5" stroke="#0A1410" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </div>
+              <span data-design-text-token="label-lg" class="text-label-lg text-text-primary">MI AI</span>
+            </div>
+            <p data-design-text-token="body-lg" class="text-body-lg text-text-primary text-pretty pl-sm border-l border-border-subtle">
+              Token Bucket allows controlled bursts while maintaining an average throughput cap, making it ideal for public API gateways with spiky client traffic.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="px-lg pb-lg pt-sm">
+        <div class="w-full max-w-3xl mx-auto flex flex-col items-center gap-sm">
+          <div class="w-full rounded-xl bg-surface-elevated border border-border shadow-lg p-md flex flex-col gap-sm">
+            <textarea rows="1" placeholder="Message MI AI..." aria-label="Message MI AI" class="w-full bg-transparent border-0 resize-none text-body-lg text-text-primary placeholder:text-text-secondary focus:ring-0 p-xs"></textarea>
+            <div class="flex items-center justify-between gap-sm">
+              <div class="flex items-center gap-xs">
+                <button type="button" aria-label="Attach file" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-text-secondary hover:text-text-primary hover:bg-surface-hover">
+                  <i data-lucide="paperclip" class="w-4 h-4"></i>
+                </button>
+                <button type="button" aria-label="Upload image" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-text-secondary hover:text-text-primary hover:bg-surface-hover">
+                  <i data-lucide="image" class="w-4 h-4"></i>
+                </button>
+                <button type="button" aria-label="Upload PDF" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-text-secondary hover:text-text-primary hover:bg-surface-hover">
+                  <i data-lucide="file-up" class="w-4 h-4"></i>
+                </button>
+              </div>
+              <div class="flex items-center gap-sm">
+                <button type="button" aria-label="Voice input" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-text-secondary hover:text-text-primary hover:bg-surface-hover">
+                  <i data-lucide="mic" class="w-4 h-4"></i>
+                </button>
+                <button type="button" aria-label="Send message" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary text-on-primary hover:opacity-90">
+                  <i data-lucide="arrow-up" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+          <p data-design-text-token="label-md" class="text-label-md text-text-secondary text-center">
+            MI AI can make mistakes. Verify important information.
+          </p>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+
+</body></html>

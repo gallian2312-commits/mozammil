@@ -1,0 +1,156 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --color-background: #f8fafc;
+  --color-on-background: #0f172a;
+  --color-sidebar: #f1f5f9;
+  --color-on-sidebar: #0f172a;
+  --color-surface: #f8fafc;
+  --color-on-surface: #0f172a;
+  --color-surface-elevated: #ffffff;
+  --color-on-surface-elevated: #0f172a;
+  --color-surface-hover: #e2e8f0;
+  --color-on-surface-hover: #0f172a;
+  --color-surface-muted: #f1f5f9;
+  --color-on-surface-muted: #475569;
+  --color-primary: #0d9472;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #d1fae5;
+  --color-on-primary-container: #065f46;
+  --color-secondary: #e2e8f0;
+  --color-on-secondary: #0f172a;
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #475569;
+  --color-border: #cbd5e1;
+  --color-border-subtle: #e2e8f0;
+  --color-error: #dc2626;
+  --color-on-error: #ffffff;
+  --color-error-container: #fee2e2;
+  --color-on-error-container: #991b1b;
+  --color-warning: #d97706;
+  --color-on-warning: #ffffff;
+  --color-success: #0d9472;
+  --color-on-success: #ffffff;
+}
+
+.dark {
+  --color-background: #171717;
+  --color-on-background: #f5f5f5;
+  --color-sidebar: #101010;
+  --color-on-sidebar: #f5f5f5;
+  --color-surface: #171717;
+  --color-on-surface: #f5f5f5;
+  --color-surface-elevated: #252525;
+  --color-on-surface-elevated: #f5f5f5;
+  --color-surface-hover: #2e2e2e;
+  --color-on-surface-hover: #f5f5f5;
+  --color-surface-muted: #1e1e1e;
+  --color-on-surface-muted: #a1a1aa;
+  --color-primary: #10a37f;
+  --color-on-primary: #0a1410;
+  --color-primary-container: #0f2922;
+  --color-on-primary-container: #61dbb4;
+  --color-secondary: #252525;
+  --color-on-secondary: #f5f5f5;
+  --color-text-primary: #f5f5f5;
+  --color-text-secondary: #a1a1aa;
+  --color-border: #303030;
+  --color-border-subtle: #262626;
+  --color-error: #dc2626;
+  --color-on-error: #ffffff;
+  --color-error-container: #3b1212;
+  --color-on-error-container: #fca5a5;
+  --color-warning: #d97706;
+  --color-on-warning: #2a2a2a;
+  --color-success: #10a37f;
+  --color-on-success: #0a1410;
+}
+
+@theme {
+  --color-background: var(--color-background);
+  --color-on-background: var(--color-on-background);
+  --color-sidebar: var(--color-sidebar);
+  --color-on-sidebar: var(--color-on-sidebar);
+  --color-surface: var(--color-surface);
+  --color-on-surface: var(--color-on-surface);
+  --color-surface-elevated: var(--color-surface-elevated);
+  --color-on-surface-elevated: var(--color-on-surface-elevated);
+  --color-surface-hover: var(--color-surface-hover);
+  --color-on-surface-hover: var(--color-on-surface-hover);
+  --color-surface-muted: var(--color-surface-muted);
+  --color-on-surface-muted: var(--color-on-surface-muted);
+  --color-primary: var(--color-primary);
+  --color-on-primary: var(--color-on-primary);
+  --color-primary-container: var(--color-primary-container);
+  --color-on-primary-container: var(--color-on-primary-container);
+  --color-secondary: var(--color-secondary);
+  --color-on-secondary: var(--color-on-secondary);
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-border: var(--color-border);
+  --color-border-subtle: var(--color-border-subtle);
+  --color-error: var(--color-error);
+  --color-on-error: var(--color-on-error);
+  --color-error-container: var(--color-error-container);
+  --color-on-error-container: var(--color-on-error-container);
+  --color-warning: var(--color-warning);
+  --color-on-warning: var(--color-on-warning);
+  --color-success: var(--color-success);
+  --color-on-success: var(--color-on-success);
+
+  --font-display: "Red Hat Display", sans-serif;
+  --font-headline: "Red Hat Display", sans-serif;
+  --font-title: "Commissioner", sans-serif;
+  --font-body: "Commissioner", sans-serif;
+  --font-label: "Commissioner", sans-serif;
+  --font-code: "Source Code Pro", monospace;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Custom subtle scrollbars matching dark charcoal & light surfaces */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-text-secondary);
+  }
+}
+
+@keyframes voice-bar {
+  0%, 100% {
+    transform: scaleY(0.45);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-voice-bar {
+  animation: voice-bar 0.9s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-voice-bar,
+  .animate-pulse {
+    animation: none !important;
+  }
+}

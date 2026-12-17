@@ -1,0 +1,230 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MI AI — Mobile Navigation &amp; History</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c1cf01ca8cb74cbb===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#171717',
+        'on-background': '#F5F5F5',
+        'sidebar': '#101010',
+        'on-sidebar': '#F5F5F5',
+        'surface': '#171717',
+        'on-surface': '#F5F5F5',
+        'surface-elevated': '#252525',
+        'on-surface-elevated': '#F5F5F5',
+        'surface-hover': '#2E2E2E',
+        'on-surface-hover': '#F5F5F5',
+        'surface-muted': '#1E1E1E',
+        'on-surface-muted': '#A1A1AA',
+        'primary': '#10A37F',
+        'on-primary': '#0A1410',
+        'primary-container': '#0F2922',
+        'on-primary-container': '#61DBB4',
+        'secondary': '#252525',
+        'on-secondary': '#F5F5F5',
+        'text-primary': '#F5F5F5',
+        'text-secondary': '#A1A1AA',
+        'border': '#303030',
+        'border-subtle': '#262626',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#3B1212',
+        'on-error-container': '#FCA5A5',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'success': '#10A37F',
+        'on-success': '#0A1410',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'base': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'code': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'code-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-text-primary font-body antialiased">
+  <div class="min-h-screen flex flex-col justify-between bg-background text-text-primary relative">
+    <!-- Background Chat Header (Dimmed Behind Drawer) -->
+    <header class="h-14 px-base flex items-center justify-between border-b border-border-subtle bg-background">
+      <button type="button" aria-label="Open menu" class="inline-flex items-center justify-center w-10 h-10 rounded text-text-primary">
+        <i data-lucide="menu" class="w-5 h-5"></i>
+      </button>
+      <span data-design-text-token="title-md" class="font-title text-title-md text-text-primary">MI-4o</span>
+      <button type="button" aria-label="New chat" class="inline-flex items-center justify-center w-10 h-10 rounded text-text-primary">
+        <i data-lucide="square-pen" class="w-5 h-5"></i>
+      </button>
+    </header>
+
+    <!-- Open Slide-Over Mobile Navigation Drawer -->
+    <div class="fixed inset-0 z-20 flex">
+      <div class="fixed inset-0 bg-sidebar/80" aria-hidden="true"></div>
+      <aside class="relative z-10 w-[312px] max-w-[85vw] min-h-screen bg-sidebar border-r border-border flex flex-col justify-between p-base shadow-2xl">
+        <div class="flex flex-col gap-base">
+          <!-- Brand & Close -->
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-sm">
+              <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <rect width="28" height="28" rx="8" fill="#10A37F"></rect>
+                <path d="M8.5 19.5V8.5L14 14L19.5 8.5V19.5" stroke="#0A1410" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-text-primary">MI AI</span>
+            </div>
+            <button type="button" aria-label="Close navigation drawer" class="inline-flex items-center justify-center w-10 h-10 rounded text-text-secondary hover:text-text-primary hover:bg-surface-elevated">
+              <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+          </div>
+
+          <!-- New Chat & Search -->
+          <div class="flex flex-col gap-sm">
+            <button type="button" class="w-full flex items-center justify-between px-md py-md rounded bg-surface-elevated border border-border text-text-primary">
+              <span class="flex items-center gap-sm">
+                <i data-lucide="square-pen" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+                <span data-design-text-token="label-lg" class="text-label-lg">New Chat</span>
+              </span>
+              <i data-lucide="plus" class="w-4 h-4 text-text-secondary" aria-hidden="true"></i>
+            </button>
+
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="absolute left-md text-text-secondary pointer-events-none">
+                <i data-lucide="search" class="w-4 h-4"></i>
+              </span>
+              <input type="search" aria-label="Search chats" placeholder="Search chats..." class="w-full pl-9 pr-md py-sm rounded bg-surface-elevated border border-border text-body-md text-text-primary placeholder:text-text-secondary focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary focus-visible:ring-2 focus-visible:ring-primary">
+            </div>
+
+            <button type="button" class="w-full flex items-center gap-sm px-md py-sm rounded text-text-secondary hover:text-text-primary hover:bg-surface-elevated">
+              <i data-lucide="compass" class="w-4 h-4" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg" class="text-label-lg">Explore features</span>
+            </button>
+          </div>
+
+          <!-- Mobile Chat History -->
+          <div class="flex flex-col gap-base mt-xs">
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="label-md" class="px-sm text-label-md text-text-secondary">Today</span>
+              <div class="flex items-center justify-between px-md py-md rounded bg-surface-elevated border border-border text-text-primary">
+                <span data-design-text-token="body-md" class="text-body-md">API rate limiter in Go</span>
+                <button type="button" aria-label="Conversation options" class="inline-flex items-center justify-center w-8 h-8 rounded text-text-secondary hover:text-text-primary">
+                  <i data-lucide="more-horizontal" class="w-4 h-4"></i>
+                </button>
+              </div>
+              <div class="flex items-center justify-between px-md py-md rounded hover:bg-surface-elevated text-text-primary">
+                <span data-design-text-token="body-md" class="text-body-md">Q4 product roadmap review</span>
+                <button type="button" aria-label="Conversation options" class="inline-flex items-center justify-center w-8 h-8 rounded text-text-secondary">
+                  <i data-lucide="more-horizontal" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="label-md" class="px-sm text-label-md text-text-secondary">Yesterday</span>
+              <div class="flex items-center justify-between px-md py-md rounded hover:bg-surface-elevated text-text-primary">
+                <span data-design-text-token="body-md" class="text-body-md">SQL query optimization</span>
+                <button type="button" aria-label="Conversation options" class="inline-flex items-center justify-center w-8 h-8 rounded text-text-secondary">
+                  <i data-lucide="more-horizontal" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="label-md" class="px-sm text-label-md text-text-secondary">Previous 7 days</span>
+              <div class="flex items-center justify-between px-md py-md rounded hover:bg-surface-elevated text-text-primary">
+                <span data-design-text-token="body-md" class="text-body-md">React server components</span>
+                <button type="button" aria-label="Conversation options" class="inline-flex items-center justify-center w-8 h-8 rounded text-text-secondary">
+                  <i data-lucide="more-horizontal" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Utilities & User Profile -->
+        <div class="flex flex-col gap-xs pt-base border-t border-border-subtle">
+          <button type="button" class="w-full flex items-center gap-sm px-md py-sm rounded text-text-secondary hover:text-text-primary hover:bg-surface-elevated">
+            <i data-lucide="settings" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="text-label-lg">Settings</span>
+          </button>
+          <button type="button" class="w-full flex items-center gap-sm px-md py-sm rounded text-text-secondary hover:text-text-primary hover:bg-surface-elevated">
+            <i data-lucide="help-circle" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="text-label-lg">Help</span>
+          </button>
+
+          <div class="flex items-center gap-md px-sm py-sm mt-xs rounded bg-surface-elevated/60">
+            <div class="w-9 h-9 rounded-full bg-primary-container border border-primary/40 flex items-center justify-center text-on-primary-container shrink-0">
+              <span data-design-text-token="label-md" class="text-label-md">AR</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-lg" class="text-label-lg text-text-primary">Alex Rivera</span>
+              <span data-design-text-token="label-md" class="text-label-md text-text-secondary">Pro Plan</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+
+</body></html>
